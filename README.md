@@ -1,6 +1,6 @@
-# Marketplace Merah Putih: Kritik Berbasis Data untuk Kemajuan UMKM dan Pasar Tradisional
+# Menakar Marketplace Merah Putih dengan Data
 
-Project ini menguji rencana pemerintah menghadirkan Marketplace Merah Putih dengan data. Tulisan utamanya adalah kritik yang konstruktif: bukan menolak negara hadir untuk UMKM, melainkan memeriksa apakah obat yang ditawarkan menjawab penyakit yang sebenarnya diderita UMKM dan pasar tradisional.
+Project ini menguji rencana pemerintah menghadirkan Marketplace Merah Putih dengan data. Tulisan utamanya adalah telaah yang konstruktif: bukan menolak negara hadir untuk UMKM, melainkan memeriksa apakah obat yang ditawarkan menjawab penyakit yang sebenarnya diderita UMKM dan pasar tradisional.
 
 Seluruh angka di project ini berasal dari berkas data yang digali dari sumber terpublikasi, disimpan di `data_clean/`, dan didokumentasikan asal usulnya di `data_raw/`. Grafik di `charts/` digambar dari berkas berkas tersebut oleh `analysis.py`, dan alur yang sama tersedia dalam bentuk notebook di `notebook.ipynb` serta dashboard Power BI di folder `powerbi/`.
 
@@ -10,7 +10,7 @@ Pada 2 Desember 2026, Menteri UMKM Maman Abdurrahman mengumumkan rencana membent
 
 Alasan resmi yang disampaikan pemerintah adalah beban biaya. UMKM disebut terbebani biaya operasional, pemasaran, dan administrasi platform yang tinggi di marketplace yang ada, sehingga negara perlu menghadirkan platform dengan biaya layanan yang lebih ringan. Tiga fokus kebijakan Kementerian UMKM untuk 2027 adalah legalitas usaha, akses pembiayaan, dan perluasan akses pasar, dan marketplace baru ini ditempatkan sebagai jawaban untuk fokus ketiga.
 
-Kritik dalam project ini menguji satu hal sederhana: apakah diagnosis biaya platform itu cocok dengan data, dan apakah marketplace baru adalah jawaban yang paling dibutuhkan UMKM dan pasar tradisional.
+Telaah dalam project ini menguji satu hal sederhana: apakah diagnosis biaya platform itu cocok dengan data, dan apakah marketplace baru adalah jawaban yang paling dibutuhkan UMKM dan pasar tradisional.
 
 ## 2. Temuan BPS: diagnosis yang tidak cocok
 
@@ -119,7 +119,7 @@ Masalah pasar tradisional bersifat fisik dan manajerial: bangunan yang lapuk, dr
 
 ## 8. Penutup konstruktif: apa yang menurut data lebih dibutuhkan
 
-Kritik ini bukan argumen agar negara absen. Data justru menunjukkan di mana kehadiran negara paling dibutuhkan:
+Telaah ini bukan argumen agar negara absen. Data justru menunjukkan di mana kehadiran negara paling dibutuhkan:
 
 1. **Modal dulu, bukan platform.** Kendala nomor satu di dua edisi survei BPS adalah permodalan, pangsa kredit UMKM sedang menyusut, dan NPL naik. Memperlebar KUR dan kredit UMKM yang sehat, termasuk pendampingan agar debitur naik kelas, menjawab kendala yang benar benar dilaporkan pelaku usaha.
 2. **Pemasaran dan keterampilan digital.** Seperlima usaha kesulitan memasarkan produk dan 16,03 persen kekurangan tenaga kerja terampil digital. Pelatihan yang melekat pada kanal yang sudah dipakai UMKM, yaitu pesan instan dan media sosial, akan menjangkau mereka di tempat mereka benar benar berjualan, bukan memaksa mereka pindah ke platform baru.
