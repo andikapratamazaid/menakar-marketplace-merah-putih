@@ -1,0 +1,92 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.0.0/schema.json",
+  "name": "paTablePasar01",
+  "position": {
+    "x": 660,
+    "y": 170,
+    "z": 0,
+    "height": 510,
+    "width": 600,
+    "tabOrder": 2
+  },
+  "visual": {
+    "visualType": "table",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Source": "pasar_tradisional"
+                    }
+                  },
+                  "Property": "uraian"
+                }
+              },
+              "queryRef": "pasar_tradisional.uraian",
+              "nativeQueryRef": "Uraian",
+              "active": true
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Source": "pasar_tradisional"
+                    }
+                  },
+                  "Property": "jumlah"
+                }
+              },
+              "queryRef": "pasar_tradisional.jumlah",
+              "nativeQueryRef": "Jumlah",
+              "active": true
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Source": "pasar_tradisional"
+                    }
+                  },
+                  "Property": "persen"
+                }
+              },
+              "queryRef": "pasar_tradisional.persen",
+              "nativeQueryRef": "Persen",
+              "active": true
+            }
+          ]
+        }
+      }
+    },
+    "drillFilterOtherVisuals": true,
+    "hasDefaultSort": false,
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Profil pasar BPS (2018) dan direktori (2017)'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}
