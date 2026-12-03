@@ -1,0 +1,20 @@
+model Model
+	culture: en-US
+	defaultPowerBIDataSourceVersion: powerBI_V3
+	sourceQueryCulture: en-US
+
+ref table bps_kendala
+ref table bps_media
+ref table bps_usaha
+ref table bps_transaksi
+ref table bps_alasan
+ref table padi_rekam_jejak
+ref table gmv_pangsa
+ref table kur
+ref table kredit_umkm
+ref table pasar_revitalisasi
+ref table pasar_tradisional
+
+expression DataPath = "C:\\REPLACE_ME\\marketplace-merah-putih-critique\\data_clean" meta [IsParameterQuery = true, Type = "Text", IsParameterQueryRequired = true]
+
+annotation PBI_QueryOrder = ["DataPath", "bps_kendala", "bps_media", "bps_usaha", "bps_transaksi", "bps_alasan", "padi_rekam_jejak", "gmv_pangsa", "kur", "kredit_umkm", "pasar_revitalisasi", "pasar_tradisional"]
