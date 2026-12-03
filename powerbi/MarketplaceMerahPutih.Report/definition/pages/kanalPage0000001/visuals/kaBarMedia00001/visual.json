@@ -1,0 +1,118 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.0.0/schema.json",
+  "name": "kaBarMedia00001",
+  "position": {
+    "x": 20,
+    "y": 20,
+    "z": 0,
+    "height": 330,
+    "width": 620,
+    "tabOrder": 0
+  },
+  "visual": {
+    "visualType": "clusteredBarChart",
+    "query": {
+      "queryState": {
+        "Category": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Source": "bps_media"
+                    }
+                  },
+                  "Property": "media_penjualan"
+                }
+              },
+              "queryRef": "bps_media.media_penjualan",
+              "nativeQueryRef": "Media Penjualan",
+              "active": true
+            }
+          ]
+        },
+        "Series": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Source": "bps_media"
+                    }
+                  },
+                  "Property": "tahun_data"
+                }
+              },
+              "queryRef": "bps_media.tahun_data",
+              "nativeQueryRef": "Tahun",
+              "active": true
+            }
+          ]
+        },
+        "Y": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Source": "bps_media"
+                    }
+                  },
+                  "Property": "Total Persen Media"
+                }
+              },
+              "queryRef": "bps_media.Total Persen Media",
+              "nativeQueryRef": "Total Persen Media",
+              "active": true
+            }
+          ]
+        }
+      }
+    },
+    "drillFilterOtherVisuals": true,
+    "hasDefaultSort": false,
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Kanal penjualan usaha e-commerce (%)'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "sortDefinition": {
+      "sort": [
+        {
+          "field": {
+            "Column": {
+              "Expression": {
+                "SourceRef": {
+                  "Source": "bps_media"
+                }
+              },
+              "Property": "media_penjualan"
+            }
+          },
+          "direction": "Ascending"
+        }
+      ],
+      "isDefaultSort": true
+    }
+  }
+}
