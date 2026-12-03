@@ -1,0 +1,114 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.0.0/schema.json",
+  "name": "foColKur0000001",
+  "position": {
+    "x": 20,
+    "y": 370,
+    "z": 0,
+    "height": 310,
+    "width": 620,
+    "tabOrder": 4
+  },
+  "visual": {
+    "visualType": "clusteredColumnChart",
+    "query": {
+      "queryState": {
+        "Category": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Source": "kur"
+                    }
+                  },
+                  "Property": "tahun"
+                }
+              },
+              "queryRef": "kur.tahun",
+              "nativeQueryRef": "Tahun",
+              "active": true
+            }
+          ]
+        },
+        "Y": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Source": "kur"
+                    }
+                  },
+                  "Property": "Total Target KUR"
+                }
+              },
+              "queryRef": "kur.Total Target KUR",
+              "nativeQueryRef": "Total Target KUR",
+              "active": true
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Source": "kur"
+                    }
+                  },
+                  "Property": "Total Realisasi KUR"
+                }
+              },
+              "queryRef": "kur.Total Realisasi KUR",
+              "nativeQueryRef": "Total Realisasi KUR",
+              "active": true
+            }
+          ]
+        }
+      }
+    },
+    "drillFilterOtherVisuals": true,
+    "hasDefaultSort": false,
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'KUR: target dan realisasi (Rp triliun)'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "sortDefinition": {
+      "sort": [
+        {
+          "field": {
+            "Column": {
+              "Expression": {
+                "SourceRef": {
+                  "Source": "kur"
+                }
+              },
+              "Property": "tahun"
+            }
+          },
+          "direction": "Ascending"
+        }
+      ],
+      "isDefaultSort": true
+    }
+  }
+}
