@@ -1,0 +1,62 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.0.0/schema.json",
+  "name": "keCardModal2022",
+  "position": {
+    "x": 860,
+    "y": 20,
+    "z": 0,
+    "height": 120,
+    "width": 400,
+    "tabOrder": 1
+  },
+  "visual": {
+    "visualType": "card",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Source": "bps_kendala"
+                    }
+                  },
+                  "Property": "Kendala Permodalan 2022"
+                }
+              },
+              "queryRef": "bps_kendala.Kendala Permodalan 2022",
+              "nativeQueryRef": "Kendala Permodalan 2022",
+              "active": true
+            }
+          ]
+        }
+      }
+    },
+    "drillFilterOtherVisuals": true,
+    "hasDefaultSort": false,
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Kendala permodalan 2022 (%)'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}
