@@ -1,0 +1,118 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.0.0/schema.json",
+  "name": "foBarGmv0000001",
+  "position": {
+    "x": 20,
+    "y": 20,
+    "z": 0,
+    "height": 330,
+    "width": 620,
+    "tabOrder": 0
+  },
+  "visual": {
+    "visualType": "clusteredBarChart",
+    "query": {
+      "queryState": {
+        "Category": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Source": "gmv_pangsa"
+                    }
+                  },
+                  "Property": "platform"
+                }
+              },
+              "queryRef": "gmv_pangsa.platform",
+              "nativeQueryRef": "Platform",
+              "active": true
+            }
+          ]
+        },
+        "Series": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Source": "gmv_pangsa"
+                    }
+                  },
+                  "Property": "tahun"
+                }
+              },
+              "queryRef": "gmv_pangsa.tahun",
+              "nativeQueryRef": "Tahun",
+              "active": true
+            }
+          ]
+        },
+        "Y": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Source": "gmv_pangsa"
+                    }
+                  },
+                  "Property": "Total Pangsa GMV"
+                }
+              },
+              "queryRef": "gmv_pangsa.Total Pangsa GMV",
+              "nativeQueryRef": "Total Pangsa GMV",
+              "active": true
+            }
+          ]
+        }
+      }
+    },
+    "drillFilterOtherVisuals": true,
+    "hasDefaultSort": false,
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Pangsa GMV platform (%, estimasi Momentum Works)'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "sortDefinition": {
+      "sort": [
+        {
+          "field": {
+            "Column": {
+              "Expression": {
+                "SourceRef": {
+                  "Source": "gmv_pangsa"
+                }
+              },
+              "Property": "platform"
+            }
+          },
+          "direction": "Ascending"
+        }
+      ],
+      "isDefaultSort": true
+    }
+  }
+}
