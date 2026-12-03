@@ -1,0 +1,99 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.0.0/schema.json",
+  "name": "kaBarAlasan0001",
+  "position": {
+    "x": 20,
+    "y": 370,
+    "z": 0,
+    "height": 310,
+    "width": 1240,
+    "tabOrder": 2
+  },
+  "visual": {
+    "visualType": "clusteredBarChart",
+    "query": {
+      "queryState": {
+        "Category": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Source": "bps_alasan"
+                    }
+                  },
+                  "Property": "alasan"
+                }
+              },
+              "queryRef": "bps_alasan.alasan",
+              "nativeQueryRef": "Alasan",
+              "active": true
+            }
+          ]
+        },
+        "Y": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Source": "bps_alasan"
+                    }
+                  },
+                  "Property": "Total Persen Alasan"
+                }
+              },
+              "queryRef": "bps_alasan.Total Persen Alasan",
+              "nativeQueryRef": "Total Persen Alasan",
+              "active": true
+            }
+          ]
+        }
+      }
+    },
+    "drillFilterOtherVisuals": true,
+    "hasDefaultSort": false,
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Alasan tidak berjualan online 2022 (%)'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "sortDefinition": {
+      "sort": [
+        {
+          "field": {
+            "Measure": {
+              "Expression": {
+                "SourceRef": {
+                  "Source": "bps_alasan"
+                }
+              },
+              "Property": "Total Persen Alasan"
+            }
+          },
+          "direction": "Descending"
+        }
+      ],
+      "isDefaultSort": true
+    }
+  }
+}
