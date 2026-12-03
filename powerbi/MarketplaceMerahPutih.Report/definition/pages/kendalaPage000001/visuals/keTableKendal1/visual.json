@@ -1,0 +1,92 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.0.0/schema.json",
+  "name": "keTableKendal1",
+  "position": {
+    "x": 860,
+    "y": 300,
+    "z": 0,
+    "height": 380,
+    "width": 400,
+    "tabOrder": 3
+  },
+  "visual": {
+    "visualType": "table",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Source": "bps_kendala"
+                    }
+                  },
+                  "Property": "kendala"
+                }
+              },
+              "queryRef": "bps_kendala.kendala",
+              "nativeQueryRef": "Kendala",
+              "active": true
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Source": "bps_kendala"
+                    }
+                  },
+                  "Property": "tahun_data"
+                }
+              },
+              "queryRef": "bps_kendala.tahun_data",
+              "nativeQueryRef": "Tahun",
+              "active": true
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Source": "bps_kendala"
+                    }
+                  },
+                  "Property": "Total Persen Kendala"
+                }
+              },
+              "queryRef": "bps_kendala.Total Persen Kendala",
+              "nativeQueryRef": "Persen",
+              "active": true
+            }
+          ]
+        }
+      }
+    },
+    "drillFilterOtherVisuals": true,
+    "hasDefaultSort": false,
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Rincian kendala BPS'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}
