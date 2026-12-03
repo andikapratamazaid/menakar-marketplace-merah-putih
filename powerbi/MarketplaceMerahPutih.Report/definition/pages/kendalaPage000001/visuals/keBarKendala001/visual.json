@@ -1,0 +1,118 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.0.0/schema.json",
+  "name": "keBarKendala001",
+  "position": {
+    "x": 20,
+    "y": 20,
+    "z": 0,
+    "height": 420,
+    "width": 820,
+    "tabOrder": 0
+  },
+  "visual": {
+    "visualType": "clusteredBarChart",
+    "query": {
+      "queryState": {
+        "Category": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Source": "bps_kendala"
+                    }
+                  },
+                  "Property": "kendala"
+                }
+              },
+              "queryRef": "bps_kendala.kendala",
+              "nativeQueryRef": "Kendala",
+              "active": true
+            }
+          ]
+        },
+        "Series": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Source": "bps_kendala"
+                    }
+                  },
+                  "Property": "tahun_data"
+                }
+              },
+              "queryRef": "bps_kendala.tahun_data",
+              "nativeQueryRef": "Tahun",
+              "active": true
+            }
+          ]
+        },
+        "Y": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Source": "bps_kendala"
+                    }
+                  },
+                  "Property": "Total Persen Kendala"
+                }
+              },
+              "queryRef": "bps_kendala.Total Persen Kendala",
+              "nativeQueryRef": "Total Persen Kendala",
+              "active": true
+            }
+          ]
+        }
+      }
+    },
+    "drillFilterOtherVisuals": true,
+    "hasDefaultSort": false,
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Kendala yang dihadapi usaha e-commerce (%)'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "sortDefinition": {
+      "sort": [
+        {
+          "field": {
+            "Column": {
+              "Expression": {
+                "SourceRef": {
+                  "Source": "bps_kendala"
+                }
+              },
+              "Property": "kendala"
+            }
+          },
+          "direction": "Ascending"
+        }
+      ],
+      "isDefaultSort": true
+    }
+  }
+}
