@@ -1,0 +1,77 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.0.0/schema.json",
+  "name": "paTableRevita1",
+  "position": {
+    "x": 20,
+    "y": 370,
+    "z": 0,
+    "height": 310,
+    "width": 620,
+    "tabOrder": 3
+  },
+  "visual": {
+    "visualType": "table",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Source": "pasar_revitalisasi"
+                    }
+                  },
+                  "Property": "tahun"
+                }
+              },
+              "queryRef": "pasar_revitalisasi.tahun",
+              "nativeQueryRef": "Tahun",
+              "active": true
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Source": "pasar_revitalisasi"
+                    }
+                  },
+                  "Property": "realisasi_unit"
+                }
+              },
+              "queryRef": "pasar_revitalisasi.realisasi_unit",
+              "nativeQueryRef": "Realisasi Unit",
+              "active": true
+            }
+          ]
+        }
+      }
+    },
+    "drillFilterOtherVisuals": true,
+    "hasDefaultSort": false,
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Rincian revitalisasi per tahun'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}
