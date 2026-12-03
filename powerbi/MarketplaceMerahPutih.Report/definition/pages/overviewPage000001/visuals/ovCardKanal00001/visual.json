@@ -1,0 +1,62 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.0.0/schema.json",
+  "name": "ovCardKanal00001",
+  "position": {
+    "x": 340,
+    "y": 20,
+    "z": 0,
+    "height": 120,
+    "width": 300,
+    "tabOrder": 1
+  },
+  "visual": {
+    "visualType": "card",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Source": "bps_media"
+                    }
+                  },
+                  "Property": "Pangsa Marketplace Usaha 2024"
+                }
+              },
+              "queryRef": "bps_media.Pangsa Marketplace Usaha 2024",
+              "nativeQueryRef": "Pangsa Marketplace Usaha 2024",
+              "active": true
+            }
+          ]
+        }
+      }
+    },
+    "drillFilterOtherVisuals": true,
+    "hasDefaultSort": false,
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Usaha memakai marketplace 2024 (%)'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}
