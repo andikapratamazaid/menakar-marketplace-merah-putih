@@ -1,0 +1,62 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.0.0/schema.json",
+  "name": "paCardRevital1",
+  "position": {
+    "x": 660,
+    "y": 20,
+    "z": 0,
+    "height": 120,
+    "width": 600,
+    "tabOrder": 1
+  },
+  "visual": {
+    "visualType": "card",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Source": "pasar_revitalisasi"
+                    }
+                  },
+                  "Property": "Total Realisasi Revitalisasi"
+                }
+              },
+              "queryRef": "pasar_revitalisasi.Total Realisasi Revitalisasi",
+              "nativeQueryRef": "Total Realisasi Revitalisasi",
+              "active": true
+            }
+          ]
+        }
+      }
+    },
+    "drillFilterOtherVisuals": true,
+    "hasDefaultSort": false,
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Total unit terekam direvitalisasi'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}
