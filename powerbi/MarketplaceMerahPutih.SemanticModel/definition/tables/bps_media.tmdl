@@ -1,0 +1,45 @@
+table bps_media
+
+	column tahun_data
+		dataType: int64
+		summarizeBy: none
+		sourceColumn: tahun_data
+
+	column media_penjualan
+		dataType: string
+		summarizeBy: none
+		sourceColumn: media_penjualan
+
+	column persen
+		dataType: double
+		summarizeBy: sum
+		sourceColumn: persen
+
+	column publikasi
+		dataType: string
+		summarizeBy: none
+		sourceColumn: publikasi
+
+	column referensi
+		dataType: string
+		summarizeBy: none
+		sourceColumn: referensi
+
+	measure 'Total Persen Media' = SUM(bps_media[persen])
+		formatString: 0.00
+
+	measure 'Pangsa Marketplace Usaha 2024' = CALCULATE(SUM(bps_media[persen]), FILTER(bps_media, bps_media[tahun_data] = 2024 && SEARCH("Marketplace", bps_media[media_penjualan], 1, 0) > 0))
+		formatString: 0.00
+
+	measure 'Pangsa Pesan Instan 2024' = CALCULATE(SUM(bps_media[persen]), FILTER(bps_media, bps_media[tahun_data] = 2024 && SEARCH("pesan instan", bps_media[media_penjualan], 1, 0) > 0))
+		formatString: 0.00
+
+	partition bps_media = m
+		mode: import
+		source =
+				let
+					Source = Csv.Document(File.Contents(DataPath & "\\media_penjualan_usaha_ecommerce.csv"), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+					Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+					Typed = Table.TransformColumnTypes(Promoted, {{{"tahun_data", Int64.Type}, {"persen", type number}}})
+				in
+					Typed

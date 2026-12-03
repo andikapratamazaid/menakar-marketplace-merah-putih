@@ -1,0 +1,42 @@
+table bps_transaksi
+
+	column kanal
+		dataType: string
+		summarizeBy: none
+		sourceColumn: kanal
+
+	column persen_dari_nilai_transaksi
+		dataType: double
+		summarizeBy: sum
+		sourceColumn: persen_dari_nilai_transaksi
+
+	column nilai_rp_triliun
+		dataType: double
+		summarizeBy: sum
+		sourceColumn: nilai_rp_triliun
+
+	column publikasi
+		dataType: string
+		summarizeBy: none
+		sourceColumn: publikasi
+
+	column referensi
+		dataType: string
+		summarizeBy: none
+		sourceColumn: referensi
+
+	measure 'Total Nilai Transaksi' = SUM(bps_transaksi[nilai_rp_triliun])
+		formatString: #,0.00
+
+	measure 'Pangsa Nilai Marketplace' = CALCULATE(SUM(bps_transaksi[persen_dari_nilai_transaksi]), bps_transaksi[kanal] = "Marketplace")
+		formatString: 0.00
+
+	partition bps_transaksi = m
+		mode: import
+		source =
+				let
+					Source = Csv.Document(File.Contents(DataPath & "\\nilai_transaksi_per_kanal_2024.csv"), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+					Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+					Typed = Table.TransformColumnTypes(Promoted, {{{"persen_dari_nilai_transaksi", type number}, {"nilai_rp_triliun", type number}}})
+				in
+					Typed

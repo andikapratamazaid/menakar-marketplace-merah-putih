@@ -1,0 +1,39 @@
+table pasar_tradisional
+
+	column tahun_data
+		dataType: int64
+		summarizeBy: none
+		sourceColumn: tahun_data
+
+	column uraian
+		dataType: string
+		summarizeBy: none
+		sourceColumn: uraian
+
+	column jumlah
+		dataType: int64
+		summarizeBy: sum
+		sourceColumn: jumlah
+
+	column persen
+		dataType: double
+		summarizeBy: none
+		sourceColumn: persen
+
+	column sumber
+		dataType: string
+		summarizeBy: none
+		sourceColumn: sumber
+
+	measure 'Total Jumlah Pasar BPS' = SUM(pasar_tradisional[jumlah])
+		formatString: #,0
+
+	partition pasar_tradisional = m
+		mode: import
+		source =
+				let
+					Source = Csv.Document(File.Contents(DataPath & "\\pasar_tradisional_bps.csv"), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+					Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+					Typed = Table.TransformColumnTypes(Promoted, {{{"tahun_data", Int64.Type}, {"jumlah", Int64.Type}, {"persen", type number}}})
+				in
+					Typed

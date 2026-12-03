@@ -1,0 +1,34 @@
+table pasar_revitalisasi
+
+	column tahun
+		dataType: int64
+		summarizeBy: none
+		sourceColumn: tahun
+
+	column realisasi_unit
+		dataType: int64
+		summarizeBy: sum
+		sourceColumn: realisasi_unit
+
+	column catatan
+		dataType: string
+		summarizeBy: none
+		sourceColumn: catatan
+
+	column sumber
+		dataType: string
+		summarizeBy: none
+		sourceColumn: sumber
+
+	measure 'Total Realisasi Revitalisasi' = SUM(pasar_revitalisasi[realisasi_unit])
+		formatString: #,0
+
+	partition pasar_revitalisasi = m
+		mode: import
+		source =
+				let
+					Source = Csv.Document(File.Contents(DataPath & "\\revitalisasi_pasar_rakyat.csv"), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+					Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+					Typed = Table.TransformColumnTypes(Promoted, {{{"tahun", Int64.Type}, {"realisasi_unit", Int64.Type}}})
+				in
+					Typed

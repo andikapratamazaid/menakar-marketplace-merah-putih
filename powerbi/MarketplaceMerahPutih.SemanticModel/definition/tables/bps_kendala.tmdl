@@ -1,0 +1,45 @@
+table bps_kendala
+
+	column tahun_data
+		dataType: int64
+		summarizeBy: none
+		sourceColumn: tahun_data
+
+	column kendala
+		dataType: string
+		summarizeBy: none
+		sourceColumn: kendala
+
+	column persen
+		dataType: double
+		summarizeBy: sum
+		sourceColumn: persen
+
+	column publikasi
+		dataType: string
+		summarizeBy: none
+		sourceColumn: publikasi
+
+	column referensi
+		dataType: string
+		summarizeBy: none
+		sourceColumn: referensi
+
+	measure 'Total Persen Kendala' = SUM(bps_kendala[persen])
+		formatString: 0.00
+
+	measure 'Kendala Permodalan 2024' = CALCULATE(SUM(bps_kendala[persen]), FILTER(bps_kendala, bps_kendala[tahun_data] = 2024 && SEARCH("permodalan", bps_kendala[kendala], 1, 0) > 0))
+		formatString: 0.00
+
+	measure 'Kendala Permodalan 2022' = CALCULATE(SUM(bps_kendala[persen]), FILTER(bps_kendala, bps_kendala[tahun_data] = 2022 && SEARCH("permodalan", bps_kendala[kendala], 1, 0) > 0))
+		formatString: 0.00
+
+	partition bps_kendala = m
+		mode: import
+		source =
+				let
+					Source = Csv.Document(File.Contents(DataPath & "\\kendala_usaha_ecommerce.csv"), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+					Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+					Typed = Table.TransformColumnTypes(Promoted, {{{"tahun_data", Int64.Type}, {"persen", type number}}})
+				in
+					Typed

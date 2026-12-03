@@ -1,0 +1,45 @@
+table gmv_pangsa
+
+	column tahun
+		dataType: int64
+		summarizeBy: none
+		sourceColumn: tahun
+
+	column platform
+		dataType: string
+		summarizeBy: none
+		sourceColumn: platform
+
+	column pangsa_gmv_persen
+		dataType: double
+		summarizeBy: sum
+		sourceColumn: pangsa_gmv_persen
+
+	column sumber
+		dataType: string
+		summarizeBy: none
+		sourceColumn: sumber
+
+	column catatan
+		dataType: string
+		summarizeBy: none
+		sourceColumn: catatan
+
+	measure 'Total Pangsa GMV' = SUM(gmv_pangsa[pangsa_gmv_persen])
+		formatString: 0.00
+
+	measure 'Pangsa Shopee 2024' = CALCULATE(SUM(gmv_pangsa[pangsa_gmv_persen]), FILTER(gmv_pangsa, gmv_pangsa[tahun] = 2024 && gmv_pangsa[platform] = "Shopee"))
+		formatString: 0.00
+
+	measure 'Pangsa Tiga Teratas 2024' = CALCULATE(SUM(gmv_pangsa[pangsa_gmv_persen]), FILTER(gmv_pangsa, gmv_pangsa[tahun] = 2024 && gmv_pangsa[platform] IN {"Shopee", "Tokopedia", "TikTok Shop"}))
+		formatString: 0.00
+
+	partition gmv_pangsa = m
+		mode: import
+		source =
+				let
+					Source = Csv.Document(File.Contents(DataPath & "\\pangsa_gmv_marketplace.csv"), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+					Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+					Typed = Table.TransformColumnTypes(Promoted, {{{"tahun", Int64.Type}, {"pangsa_gmv_persen", type number}}})
+				in
+					Typed

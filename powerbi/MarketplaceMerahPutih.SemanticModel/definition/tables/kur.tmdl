@@ -1,0 +1,58 @@
+table kur
+
+	column tahun
+		dataType: int64
+		summarizeBy: none
+		sourceColumn: tahun
+
+	column target_rp_triliun
+		dataType: double
+		summarizeBy: sum
+		sourceColumn: target_rp_triliun
+
+	column realisasi_rp_triliun
+		dataType: double
+		summarizeBy: sum
+		sourceColumn: realisasi_rp_triliun
+
+	column persen_dari_target
+		dataType: double
+		summarizeBy: none
+		sourceColumn: persen_dari_target
+
+	column jumlah_debitur_juta
+		dataType: double
+		summarizeBy: none
+		sourceColumn: jumlah_debitur_juta
+
+	column sumber
+		dataType: string
+		summarizeBy: none
+		sourceColumn: sumber
+
+	column catatan
+		dataType: string
+		summarizeBy: none
+		sourceColumn: catatan
+
+	measure 'Total Target KUR' = SUM(kur[target_rp_triliun])
+		formatString: #,0.00
+
+	measure 'Total Realisasi KUR' = SUM(kur[realisasi_rp_triliun])
+		formatString: #,0.00
+
+	measure 'Realisasi KUR 2024' = CALCULATE(SUM(kur[realisasi_rp_triliun]), kur[tahun] = 2024)
+		formatString: #,0.00
+
+	measure 'Capaian KUR 2024' = CALCULATE(SUM(kur[persen_dari_target]), kur[tahun] = 2024)
+		formatString: 0.00
+
+	partition kur = m
+		mode: import
+		source =
+				let
+					Source = Csv.Document(File.Contents(DataPath & "\\kur_target_realisasi.csv"), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+					Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+					Typed = Table.TransformColumnTypes(Promoted, {{{"tahun", Int64.Type}, {"target_rp_triliun", type number}, {"realisasi_rp_triliun", type number}, {"persen_dari_target", type number}, {"jumlah_debitur_juta", type number}}})
+				in
+					Typed

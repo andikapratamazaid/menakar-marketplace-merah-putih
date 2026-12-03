@@ -1,0 +1,50 @@
+table padi_rekam_jejak
+
+	column tanggal_klaim
+		dataType: string
+		summarizeBy: none
+		sourceColumn: tanggal_klaim
+
+	column jenis_angka
+		dataType: string
+		summarizeBy: none
+		sourceColumn: jenis_angka
+
+	column nilai
+		dataType: double
+		summarizeBy: sum
+		sourceColumn: nilai
+
+	column satuan
+		dataType: string
+		summarizeBy: none
+		sourceColumn: satuan
+
+	column catatan
+		dataType: string
+		summarizeBy: none
+		sourceColumn: catatan
+
+	column sumber
+		dataType: string
+		summarizeBy: none
+		sourceColumn: sumber
+
+	measure 'Total Nilai PaDi' = SUM(padi_rekam_jejak[nilai])
+		formatString: #,0.00
+
+	measure 'GMV Kumulatif PaDi' = CALCULATE(SUM(padi_rekam_jejak[nilai]), padi_rekam_jejak[jenis_angka] = "GMV kumulatif")
+		formatString: #,0.00
+
+	measure 'GMV Kumulatif PaDi 2026' = CALCULATE(SUM(padi_rekam_jejak[nilai]), FILTER(padi_rekam_jejak, padi_rekam_jejak[jenis_angka] = "GMV kumulatif" && padi_rekam_jejak[tanggal_klaim] = "2026-11"))
+		formatString: #,0.00
+
+	partition padi_rekam_jejak = m
+		mode: import
+		source =
+				let
+					Source = Csv.Document(File.Contents(DataPath & "\\padi_umkm_rekam_jejak.csv"), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+					Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+					Typed = Table.TransformColumnTypes(Promoted, {{{"nilai", type number}}})
+				in
+					Typed

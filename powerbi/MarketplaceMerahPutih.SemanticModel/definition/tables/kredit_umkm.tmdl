@@ -1,0 +1,49 @@
+table kredit_umkm
+
+	column periode
+		dataType: string
+		summarizeBy: none
+		sourceColumn: periode
+
+	column outstanding_rp_triliun
+		dataType: double
+		summarizeBy: sum
+		sourceColumn: outstanding_rp_triliun
+
+	column pertumbuhan_yoy_persen
+		dataType: double
+		summarizeBy: none
+		sourceColumn: pertumbuhan_yoy_persen
+
+	column npl_persen
+		dataType: double
+		summarizeBy: none
+		sourceColumn: npl_persen
+
+	column pangsa_dari_total_kredit_persen
+		dataType: double
+		summarizeBy: none
+		sourceColumn: pangsa_dari_total_kredit_persen
+
+	column sumber
+		dataType: string
+		summarizeBy: none
+		sourceColumn: sumber
+
+	column catatan
+		dataType: string
+		summarizeBy: none
+		sourceColumn: catatan
+
+	measure 'Total Outstanding Kredit UMKM' = SUM(kredit_umkm[outstanding_rp_triliun])
+		formatString: #,0.0
+
+	partition kredit_umkm = m
+		mode: import
+		source =
+				let
+					Source = Csv.Document(File.Contents(DataPath & "\\kredit_umkm_perbankan.csv"), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+					Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+					Typed = Table.TransformColumnTypes(Promoted, {{{"outstanding_rp_triliun", type number}, {"pertumbuhan_yoy_persen", type number}, {"npl_persen", type number}, {"pangsa_dari_total_kredit_persen", type number}}})
+				in
+					Typed
