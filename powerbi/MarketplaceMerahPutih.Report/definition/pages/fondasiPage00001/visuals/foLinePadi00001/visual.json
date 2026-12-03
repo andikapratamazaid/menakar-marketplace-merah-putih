@@ -1,0 +1,99 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.0.0/schema.json",
+  "name": "foLinePadi00001",
+  "position": {
+    "x": 660,
+    "y": 370,
+    "z": 0,
+    "height": 310,
+    "width": 600,
+    "tabOrder": 5
+  },
+  "visual": {
+    "visualType": "lineChart",
+    "query": {
+      "queryState": {
+        "Category": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Source": "padi_rekam_jejak"
+                    }
+                  },
+                  "Property": "tanggal_klaim"
+                }
+              },
+              "queryRef": "padi_rekam_jejak.tanggal_klaim",
+              "nativeQueryRef": "Tanggal Klaim",
+              "active": true
+            }
+          ]
+        },
+        "Y": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Source": "padi_rekam_jejak"
+                    }
+                  },
+                  "Property": "GMV Kumulatif PaDi"
+                }
+              },
+              "queryRef": "padi_rekam_jejak.GMV Kumulatif PaDi",
+              "nativeQueryRef": "GMV Kumulatif PaDi",
+              "active": true
+            }
+          ]
+        }
+      }
+    },
+    "drillFilterOtherVisuals": true,
+    "hasDefaultSort": false,
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'GMV kumulatif PaDi UMKM (Rp triliun)'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "sortDefinition": {
+      "sort": [
+        {
+          "field": {
+            "Column": {
+              "Expression": {
+                "SourceRef": {
+                  "Source": "padi_rekam_jejak"
+                }
+              },
+              "Property": "tanggal_klaim"
+            }
+          },
+          "direction": "Ascending"
+        }
+      ],
+      "isDefaultSort": true
+    }
+  }
+}
